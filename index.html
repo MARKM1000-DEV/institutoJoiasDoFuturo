@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto de Arte Joias do Futuro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Overlock+SC&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- [ CONFIGURAÇÃO GERAL E PALETA DE CORES ] --- */
+        :root {
+            --cor-vermelho-cortina: #c0392b; /* Vermelho circo profundo */
+            --cor-fundo-azul: #0a0e1a;    /* Azul profundo (noite/picadeiro) */
+            --cor-dourado-brilho: #ffd700; /* Dourado para brilhos e destaques */
+            --cor-amarelo-luz: #f1c40f;    /* Amarelo para botões e luzes */
+            --cor-texto-claro: #f0f0f0;   /* Branco suave para texto */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            background-color: var(--cor-fundo-azul);
+            color: var(--cor-texto-claro);
+            font-family: 'Overlock SC', cursive; /* Fonte amigável como padrão */
+            scroll-behavior: smooth;
+        }
+        
+        /* Fundo com estrelas cintilantes */
+        body {
+            position: relative;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px),
+                radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 30px);
+            background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+            background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+            animation: twinkle-stars 15s infinite linear;
+        }
+
+        @keyframes twinkle-stars {
+            from { background-position: 0 0, 40px 60px, 130px 270px, 70px 100px; }
+            to { background-position: 550px 0, 390px 60px, 380px 270px, 220px 100px; }
+        }
+
+        /* --- [ 🎪 ANIMAÇÃO DAS CORTINAS ] --- */
+        .curtain-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1000;
+            pointer-events: none; /* Permite clicar através após a animação */
+        }
+
+        .curtain {
+            position: absolute;
+            top: 0;
+            width: 50.5vw; /* 0.5vw de sobreposição para não ter fresta */
+            height: 100%;
+            background-color: var(--cor-vermelho-cortina);
+            /* Simulação de textura de veludo/dobras */
+            background-image: linear-gradient(to right, 
+                rgba(0,0,0,0.3) 0%, 
+                rgba(0,0,0,0) 10%, 
+                rgba(0,0,0,0) 90%, 
+                rgba(0,0,0,0.3) 100%
+            );
+            /* Animação de abertura */
+            transition: transform 2.5s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        #curtain-left {
+            left: 0;
+        }
+
+        #curtain-right {
+            right: 0;
+        }
+
+        /* Classes JS para abrir */
+        #curtain-left.open {
+            transform: translateX(-100%);
+        }
+
+        #curtain-right.open {
+            transform: translateX(100%);
+        }
+
+        /* --- [ 🌟 CONTEÚDO PRINCIPAL (PÓS-CORTINAS) ] --- */
+        #main-content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            /* Inicia invisível e aparece em fade-in */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 2s ease-out 1s, transform 2s ease-out 1s; /* Delay de 1s */
+            z-index: 1;
+            position: relative;
+        }
+
+        /* Classe JS para revelar o conteúdo */
+        #main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- [ 💎 SEÇÃO HEADER (LOGO E SLOGAN) ] --- */
+        .section-header .logo {
+            width: 200px; /* Ajuste o tamanho do seu logo */
+            margin-bottom: 20px;
+            /* Animação do brilho (luzes do picadeiro acendendo) */
+            animation: logo-glow 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes logo-glow {
+            from {
+                filter: drop-shadow(0 0 8px var(--cor-amarelo-luz));
+            }
+            to {
+                filter: drop-shadow(0 0 25px var(--cor-dourado-brilho)) drop-shadow(0 0 10px #fff);
+            }
+        }
+
+        .impact-phrase {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+            color: var(--cor-dourado-brilho);
+            text-shadow: 0 0 10px var(--cor-amarelo-luz);
+            margin-bottom: 40px;
+        }
+
+        /* --- [ 🔗 SEÇÃO DE LINKS (ESTILO CARTAZ) ] --- */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .link-button {
+            display: block;
+            padding: 18px;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 1.5px;
+            
+            color: var(--cor-fundo-azul);
+            background-color: var(--cor-texto-claro);
+            border: 4px solid var(--cor-amarelo-luz);
+            border-radius: 10px;
+            
+            position: relative;
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+            
+            /* Efeito de cartaz 3D */
+            box-shadow: 6px 6px 0px var(--cor-amarelo-luz);
+        }
+        
+        /* Efeito de hover (brilho + "pressionar") */
+        .link-button:hover {
+            transform: translate(3px, 3px);
+            box-shadow: 3px 3px 0px var(--cor-dourado-brilho), 0 0 20px var(--cor-dourado-brilho);
+        }
+
+        /* --- [ 🤹 SEÇÃO SOBRE & APOIADORES ] --- */
+        .content-section {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        .content-section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--cor-amarelo-luz);
+            margin-bottom: 15px;
+        }
+
+        .content-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--cor-texto-claro);
+        }
+        
+        .supporter-text {
+            margin-top: 15px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* --- [ 🌟 RODAPÉ ] --- */
+        .site-footer {
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px dashed var(--cor-dourado-brilho);
+        }
+        
+        .social-icons {
+            margin-bottom: 20px;
+        }
+        
+        .social-icons a {
+            color: var(--cor-texto-claro);
+            font-size: 1.8rem;
+            margin: 0 12px;
+            transition: color 0.3s, transform 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--cor-dourado-brilho);
+            transform: scale(1.2);
+        }
+        
+        .site-footer p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="curtain-wrapper">
+        <div id="curtain-left" class="curtain"></div>
+        <div id="curtain-right" class="curtain"></div>
+    </div>
+
+    <main id="main-content">
+
+        <header class="section-header">
+            <img src="logo.png" alt="Instituto de Arte Joias do Futuro" class="logo">
+            
+            <h1 class="impact-phrase">
+                Transformando vidas com a magia da arte e do circo.
+            </h1>
+        </header>
+
+        <section class="links-container">
+            <a href="#" class="link-button" target="_blank" rel="noopener noreferrer">
+                🔗 Instagram do Instituto
+            </a>
+            
+            <a href="#" class="link-button" target="_blank" rel="noopener noreferrer">
+                🔗 Facebook
+            </a>
+            
+            <a href="#" class="link-button" target="_blank" rel="noopener noreferrer">
+                🔗 Canal do YouTube
+            </a>
+            
+            <a href="#" class="link-button" target="_blank" rel="noopener noreferrer" style="color: var(--cor-vermelho-cortina);">
+                ❤️ Apoie o Projeto / Faça uma Doação
+            </a>
+            
+            <a href="#" class="link-button" target="_blank" rel="noopener noreferrer">
+                🤝 Seja Voluntário
+            </a>
+            
+            <a href="#" class="link-button" target="_blank" rel="noopener noreferrer">
+                💬 Contato / WhatsApp
+            </a>
+        </section>
+
+        <section id="sobre" class="content-section">
+            <h2>🤹 Sobre o Instituto</h2>
+            <p>
+                “O Instituto de Arte Joias do Futuro leva a arte circense e outras formas de expressão artística para crianças e jovens da comunidade Nova Holanda, inspirando sonhos e transformando realidades.”
+            </p>
+        </section>
+
+        <section id="apoiadores" class="content-section">
+            <h2>🎭 Apoiadores</h2>
+            <div class="supporter-grid">
+                <p>[Espaço reservado para logos dos apoiadores]</p>
+            </div>
+            <p class="supporter-text">
+                “Agradecemos aos que acreditam no poder transformador da arte.”
+            </p>
+        </section>
+
+        <footer class="site-footer">
+            <div class="social-icons">
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>Seu Endereço ou Informação de Contato aqui</p>
+            <p>Instituto de Arte Joias do Futuro © Todos os direitos reservados.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Espera o conteúdo da página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Seleciona os elementos
+            const leftCurtain = document.getElementById('curtain-left');
+            const rightCurtain = document.getElementById('curtain-right');
+            const mainContent = document.getElementById('main-content');
+
+            // Adiciona um delay de 500ms (meio segundo) antes de começar a animação
+            // Isso dá tempo para o usuário perceber as cortinas fechadas
+            setTimeout(() => {
+                // Adiciona as classes que ativam a animação CSS
+                leftCurtain.classList.add('open');
+                rightCurtain.classList.add('open');
+                mainContent.classList.add('visible');
+            }, 500); 
+        });
+    </script>
+
+</body>
+</html>21:12 25/10/2025
